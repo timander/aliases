@@ -1,4 +1,4 @@
-alias reload="source ~/.bashrc"
+alias reload="source ~/.zshrc"
 function reload? {
-    echo "Reloads or resets all aliases. (useful if making or pulling changes to the aliase files.)"
+    echo "Reloads or resets all aliases. (useful if making or pulling changes to the aliases files.)"
 }

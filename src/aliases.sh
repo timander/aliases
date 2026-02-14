@@ -6,7 +6,7 @@ function aliases? {
 function listAllAliasesWithDocumentation {
     tempFile="$TEMP/aliasList.txt"
     alias >$tempFile
-    searchString="alias "
+    searchString="\.alias "
     replaceString=""
     sed -i "s/$searchString/$replaceString/g" $tempFile
     searchString="="

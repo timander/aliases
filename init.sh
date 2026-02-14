@@ -1,4 +1,4 @@
-for f in ~/aliases/src/*.sh
+for f in ~/.aliases/src/*.sh
 do
     . $f
 done
