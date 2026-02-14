@@ -1,12 +1,40 @@
 # aliases
-A repo to hold aliases for command line
+Small, personal aliases and helper functions for zsh.
 
-To correctly set up you will need to clone or copy this repo to your home folder.
-You will then need to add
-". ~/.aliases/init.sh"
-to your .bashrc or .bashprofile file (which ever is ran with your setup for cmder/bash).
+## Setup (macOS + zsh)
+1) Clone or copy this repo to `~/.aliases`
+2) Add this line to your `~/.zshrc`:
+```
+. ~/.aliases/init.sh
+```
+3) Reload your shell:
+```
+source ~/.zshrc
+```
 
-After doing those steps you will be able to use the aliases on any bash terminal you open.
+## Usage
+- `aliases` prints a list of aliases and their help text.
+- Any alias has a corresponding help function with a `?` suffix (escaped in zsh). Example: `ls?`
 
-NOTE:
-Creating a fork will be useful if you want to get any new aliases as well as be able to save your own.
+## Zsh note about `?`
+In zsh, `?` is a glob wildcard. This repo uses a targeted alias so `mcd?` works without turning off glob errors globally.
+
+The help function names still use an escaped question mark, and the alias maps the easy form to the escaped one:
+```
+alias 'mcd?'='mcd\?'
+function ls\? {
+	echo "Outputs a table list of the contents of the current directory."
+}
+```
+Call it as `ls?` and zsh resolves it to the escaped name.
+
+## Suggested organization
+If you want this to grow, consider a small structure split:
+- `src/aliases/*.sh` for pure aliases
+- `src/functions/*.sh` for helper functions
+- `src/core/*.sh` for shared helpers (like printing docs)
+
+Then update `init.sh` to source each folder in order.
+
+## Notes
+- Forking makes it easy to keep your custom changes while pulling upstream updates.
