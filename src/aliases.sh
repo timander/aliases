@@ -1,12 +1,13 @@
 alias aliases="'listAllAliasesWithDocumentation'"
-function aliases? {
+function aliases_help {
     echo "Outputs a list of all aliases with a description about their function"
 }
 
 function listAllAliasesWithDocumentation {
-    tempFile="$TEMP/aliasList.txt"
+    tempFile="~/.aliases/alias_list.txt"
+    touch $tempFile
     alias >$tempFile
-    searchString="\.alias "
+    searchString="\alias "
     replaceString=""
     sed -i "s/$searchString/$replaceString/g" $tempFile
     searchString="="
@@ -15,7 +16,7 @@ function listAllAliasesWithDocumentation {
 
     while read l; do
         echo "$l"
-        eval "$l?"
+        eval "${l}_help"
         echo ""
     done < $tempFile
 }

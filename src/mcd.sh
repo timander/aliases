@@ -1,5 +1,5 @@
 alias mcd="'mkdirAndCd'"
-function mcd? {
+function mcd_help {
     echo "Creates the given directory and then sets that as the current working directory."
     echo "Parameters (directory)"
     echo "$indentString directory: The directory that you wish to create."
