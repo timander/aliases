@@ -9,19 +9,26 @@ function aliases\? {
 function listAllAliasesWithDocumentation {
     tempFile="$(mktemp -t aliases.XXXXXX)"
     alias >"$tempFile"
-    searchString="alias "
-    replaceString=""
-    sed -i '' "s/$searchString/$replaceString/g" "$tempFile"
-    searchString="="
-    replaceString=""
-    sed -i '' "s/$searchString.*$/$replaceString/g" "$tempFile"
+    sed -E -i '' \
+        -e 's/^alias[[:space:]]+//' \
+        -e 's/=.*$//' \
+        -e "s/^'//" \
+        -e "s/'$//" \
+        "$tempFile"
 
     while read -r l; do
         case "$l" in
-            *\?) continue ;;
+            *\?) ;;
+            *) continue ;;
         esac
-        echo "$l"
-        eval "${l}\\?"
+        command_name="${l%\?}"
+        echo "$command_name"
+        eval "${command_name}\\?"
+        if [ -n "$ZSH_VERSION" ] && [ -n "${_aliases_sounds[$command_name]}" ]; then
+            echo "Sound: ${_aliases_sounds[$command_name]}"
+        else
+            echo "Sound: (none)"
+        fi
         echo ""
     done < "$tempFile"
 

@@ -8,6 +8,7 @@ function reload() {
     fi
     return $reload_status
 }
+_aliases_register_sound reload "$HOME/.aliases/sounds/pump.mp3"
 alias 'reload?'='reload\?'
 function reload\? {
     echo "Reloads or resets all aliases. (useful if making or pulling changes to the aliases files.)"

@@ -6,6 +6,19 @@ _aliases_play_sound() {
     fi
 }
 
+if [ -n "$ZSH_VERSION" ]; then
+    typeset -A _aliases_sounds
+fi
+
+_aliases_register_sound() {
+    local name="$1"
+    local sound_file="$2"
+
+    if [ -n "$ZSH_VERSION" ] && [ -n "$name" ] && [ -n "$sound_file" ]; then
+        _aliases_sounds[$name]="$sound_file"
+    fi
+}
+
 for f in ~/.aliases/src/*.sh
 do
     . $f

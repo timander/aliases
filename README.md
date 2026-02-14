@@ -16,6 +16,13 @@ source ~/.zshrc
 - `aliases` prints a list of aliases and their help text.
 - Any alias has a corresponding help function with a `?` suffix (escaped in zsh). Example: `ls?`
 
+### Sound registration
+To play a sound on success for a command, register it in the command file:
+```
+_aliases_register_sound reload "$HOME/.aliases/sounds/pump.mp3"
+```
+The `aliases` command will show the sound file (or `(none)`) for each command.
+
 ## Zsh note about `?`
 In zsh, `?` is a glob wildcard. This repo uses a targeted alias so `mcd?` works without turning off glob errors globally.
 

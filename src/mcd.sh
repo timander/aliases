@@ -1,9 +1,9 @@
 function mcd() {
-    local status
+    local mcd_status
 
     mkdirAndCd "$@"
-    status=$?
-    return $status
+    mcd_status=$?
+    return $mcd_status
 }
 alias 'mcd?'='mcd\?'
 function mcd\? {
